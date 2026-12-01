@@ -1,0 +1,4 @@
+FROM apache/airflow:slim-2.8.3-python3.11
+
+USER airflow
+RUN pip install --no-cache-dir kafka-python-ng psycopg2-binary pyarrow pandas scikit-learn python-dotenv pydantic python-multipart

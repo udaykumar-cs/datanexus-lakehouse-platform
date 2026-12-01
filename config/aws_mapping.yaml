@@ -1,0 +1,49 @@
+aws_mapping:
+  storage:
+    local_service: "Local Snappy Parquet Lakehouse (bronze/silver/gold)"
+    aws_service: "Amazon S3 + AWS Lake Formation"
+    api_compatibility: "PyArrow / Parquet + boto3 / s3:// URI abstraction"
+    code_migration_path: "Set STORAGE_MODE=aws_s3 and point DataLakeClient base path to s3://datanexus-lake/."
+    cost_reduction: "100% saved (Local ₹0 vs AWS S3 GB/request charges)"
+
+  data_warehouse:
+    local_service: "PostgreSQL 15 Alpine"
+    aws_service: "Amazon RDS (PostgreSQL) / Amazon Redshift Serverless"
+    api_compatibility: "Standard PostgreSQL Wire Protocol (psycopg2 / SQLAlchemy)"
+    code_migration_path: "Point POSTGRES_HOST to RDS endpoint. No SQL or application changes required."
+    cost_reduction: "100% saved (Local ₹0 vs RDS db.t4g.micro continuous compute/storage charges)"
+
+  streaming:
+    local_service: "Apache Kafka (KRaft mode)"
+    aws_service: "Amazon MSK (Managed Streaming for Apache Kafka) / Amazon Kinesis"
+    api_compatibility: "Kafka Protocol (kafka-python / confluent-kafka)"
+    code_migration_path: "Change KAFKA_BOOTSTRAP_SERVERS to MSK broker bootstrap string with IAM / SASL authentication."
+    cost_reduction: "100% saved (Local ₹0 vs MSK ~$150+/mo cluster baseline)"
+
+  compute_batch:
+    local_service: "Pandas + PyArrow Medallion ETL Pipeline"
+    aws_service: "AWS Glue ETL Jobs / Amazon EMR Serverless"
+    api_compatibility: "Python ETL / PySpark DataFrame transformation"
+    code_migration_path: "Package MedallionETLPipeline as an AWS Glue Python Shell or PySpark job reading/writing s3:// URIs."
+    cost_reduction: "100% saved (Local ₹0 vs AWS Glue DPU billing)"
+
+  serverless_automation:
+    local_service: "FastAPI REST Security Gateway (OAuth2 JWT + RBAC)"
+    aws_service: "Amazon API Gateway + AWS Cognito + AWS Lambda"
+    api_compatibility: "OpenAPI 3.1 / REST JSON + Bearer JWT claims"
+    code_migration_path: "Deploy FastAPI via Mangum on AWS Lambda behind API Gateway + Cognito Authorizer."
+    cost_reduction: "100% saved (Zero API Gateway/Lambda invocation fees)"
+
+  generative_ai:
+    local_service: "Lakehouse RAG Engine (TF-IDF Vector Index + Grounded Synthesis)"
+    aws_service: "Amazon Bedrock (Claude 3.5 Sonnet / Titan) + OpenSearch Serverless"
+    api_compatibility: "Knowledge Base vector retrieval + grounded JSON synthesis"
+    code_migration_path: "Sync Gold Parquet S3 prefixes to Knowledge Bases for Amazon Bedrock and call bedrock-agent-runtime."
+    cost_reduction: "100% saved (Local ₹0 vs Bedrock token + OpenSearch OCU pricing)"
+
+  monitoring:
+    local_service: "Streamlit Operations Console + Pipeline Execution JSON + psutil"
+    aws_service: "Amazon CloudWatch Metrics & Dashboards + ECS / App Runner"
+    api_compatibility: "Structured telemetry metrics & latency tracking"
+    code_migration_path: "Forward structured run metrics via CloudWatch PutMetricData and host UI on App Runner."
+    cost_reduction: "100% saved (Zero CloudWatch custom metrics/dashboard fees)"

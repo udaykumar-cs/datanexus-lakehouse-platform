@@ -1,0 +1,42 @@
+project:
+  name: "DataNexus AI"
+  version: "1.0.0"
+  target_cost: "0_INR"
+  architecture: "Local-First Enterprise Simulation"
+
+storage:
+  mode: "local" # local | aws_s3
+  bucket: "${S3_BUCKET_NAME}"
+  layers:
+    bronze: "bronze/"
+    silver: "silver/"
+    gold: "gold/"
+  format: "parquet"
+  compression: "snappy"
+
+warehouse:
+  engine: "postgresql"
+  schema: "public"
+  tables:
+    fact_transactions: "fact_transactions"
+    dim_users: "dim_users"
+    dim_products: "dim_products"
+    anomaly_alerts: "anomaly_alerts"
+
+streaming:
+  broker: "${KAFKA_BOOTSTRAP_SERVERS}"
+  consumer_group: "datanexus_cg"
+  retention_ms: 7200000 # 2 hours
+  max_batch_size: 500
+
+security:
+  rbac_roles:
+    - "admin"
+    - "data_engineer"
+    - "analyst"
+    - "viewer"
+
+resource_limits:
+  max_disk_mb: 4500
+  docker_log_max_size: "10m"
+  docker_log_max_file: 2
