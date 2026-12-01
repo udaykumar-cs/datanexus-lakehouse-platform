@@ -59,7 +59,7 @@ Follow this exact flow during a screen-share demo:
 - Crucially, I engineered **per-user behavioral baseline ratios** (`amount_to_user_avg_ratio`, `quantity_to_user_avg_ratio`) rather than raw amounts alone—catching a user who normally spends \$50 suddenly spending \$2,500. I then added an **Explainable AI (XAI)** layer translating those deviations into plain-English audit reasons for analysts.
 
 ### Q5: *"Why build a TF-IDF RAG engine instead of calling OpenAI or running a heavy 7B LLM?"*
-- Two reasons: **strict ₹0 cost / offline reliability**, and **zero hallucination on numerical KPIs**.
+- Two reasons: **strict ₹0 cost / offline reliability**, and **evidence-grounded deterministic responses** using ranked retrieval results from Gold Parquet marts and PostgreSQL aggregates (avoiding ungrounded LLM fabrication of numerical KPIs).
 - `LakehouseRAGEngine` indexes every row of Gold business marts (`daily_product_performance`, `user_financial_profile`, `anomaly_detection_results`) plus live PostgreSQL aggregates into semantic chunks and ranks them with cosine similarity. Every claim is backed by exact retrieved Parquet/SQL evidence rows. In AWS production, the retriever/synthesizer interface maps directly to **Amazon Bedrock + OpenSearch Serverless Knowledge Bases**.
 
 ### Q6: *"Tell me about a real infrastructure bug you debugged while building this."*

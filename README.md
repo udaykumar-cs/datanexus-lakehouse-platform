@@ -65,13 +65,15 @@ flowchart TB
 | **Medallion Lakehouse** | Tiered Snappy-compressed Parquet storage (`bronze/` → `silver/` → `gold/`) with atomic writes (`.parquet.tmp` + `os.replace()`), `transaction_id` deduplication, quarantine routing, and corrupt-file fallback recovery. |
 | **Star Schema Warehouse** | PostgreSQL 15 (`dim_users`, `dim_products`, `fact_transactions`, `anomaly_alerts`) with pre-load dimension synchronization and idempotent `ON CONFLICT` upserts preventing FK violations and duplicate revenue on retries. |
 | **Explainable ML Fraud Engine** | Unsupervised `IsolationForest` scoring per-user spend/quantity deviation multipliers (`amount_to_user_avg_ratio`, `quantity_to_user_avg_ratio`) paired with plain-English **XAI root-cause explanations**. |
-| **Grounded Lakehouse RAG** | Offline TF-IDF semantic indexer over Gold Parquet marts and PostgreSQL aggregates generating deterministic executive summaries backed by ranked evidence tables—zero token bills and zero hallucination. |
+| **Grounded Lakehouse RAG** | Offline TF-IDF semantic indexer producing evidence-grounded deterministic responses using ranked retrieval results from Gold Parquet marts and PostgreSQL aggregates. |
 | **Zero-Trust API & UI** | FastAPI REST gateway enforcing bcrypt password verification, fail-closed `JWT_SECRET_KEY` (>= 32 chars), HS256 JWT expiration checks, restricted CORS, sanitized `500` errors, and **3-tier RBAC** integrated directly into Streamlit. |
 | **Airflow Orchestration** | Containerized Airflow 2.8.3 (`LocalExecutor`, shared `airflow_db`) running the 8-task `datanexus_enterprise_pipeline` DAG with `retries=2`, `30s` retry delay, and failure alert callbacks. |
 
 ---
 
 ## ☁️ AWS Cloud Architecture Mapping
+
+> **Note:** AWS services are documented as production migration targets. The current implementation runs locally using open-source technologies and compatible abstractions.
 
 Every local module uses protocol-compatible abstractions designed for clean cloud migration:
 

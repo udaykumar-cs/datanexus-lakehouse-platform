@@ -36,6 +36,8 @@ flowchart TD
 
 ## 3. Complete Local-to-AWS Production Mapping
 
+> **Important Clarification:** AWS services are documented as production migration targets. The current implementation runs locally using open-source technologies and compatible abstractions.
+
 | Layer | Local Zero-Cost Implementation | AWS Production Equivalent | What Changes During AWS Migration | Credentials & Config Needed |
 | :--- | :--- | :--- | :--- | :--- |
 | **API & Identity** | **FastAPI** + **OAuth2 JWT (HS256)** + **Bcrypt** + 3-tier RBAC (`admin`, `analyst`, `viewer`) | **Amazon API Gateway** + **AWS Cognito** + **AWS IAM** | Replace local `USERS_DB` and HMAC token signing with Cognito JWKS validation and API Gateway authorizers. | Cognito User Pool ID, App Client ID, IAM Role ARNs. |

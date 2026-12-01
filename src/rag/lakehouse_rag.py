@@ -282,7 +282,7 @@ class LakehouseRAGEngine:
 
         else:
             key_insights.append("Real-time retrieval across Gold Data Lake marts, PostgreSQL Star Schema, and Kafka telemetry.")
-            key_insights.append("All answers are grounded in Parquet files with zero hallucination.")
+            key_insights.append("Evidence-grounded deterministic responses using ranked retrieval results from Gold Parquet marts and PostgreSQL aggregates.")
             headline = f"Lakehouse Intelligence Query Results"
             summary_text = (
                 f"The RAG engine searched across the Medallion Data Lakehouse and Data Warehouse metadata catalog. "
