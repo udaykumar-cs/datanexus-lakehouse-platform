@@ -9,9 +9,9 @@
 [![Airflow](https://img.shields.io/badge/Apache%20Airflow-2.8.3-017CEE?style=for-the-badge&logo=apacheairflow&logoColor=white)](dags/datanexus_pipeline_dag.py)
 [![PostgreSQL](https://img.shields.io/badge/PostgreSQL-15%20Star%20Schema-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](docker/init-db/01-init.sql)
 [![FastAPI](https://img.shields.io/badge/FastAPI-OAuth2%20JWT%20%2B%20RBAC-009688?style=for-the-badge&logo=fastapi&logoColor=white)](src/api/main.py)
-[![Cloud Cost](https://img.shields.io/badge/Local%20Cloud%20Sim-%E2%82%B90%20Cost-10b981?style=for-the-badge)](docs/AWS_ARCHITECTURE_MAPPING.md)
+[![Architecture](https://img.shields.io/badge/Architecture-AWS%20Compatible-10b981?style=for-the-badge)](docs/AWS_ARCHITECTURE_MAPPING.md)
 
-*An end-to-end data engineering and intelligence platform simulating a production AWS lakehouse locally at **₹0 cloud spend** under a **< 5 GB storage ceiling**.*
+*Real-time event streaming, Bronze/Silver/Gold Parquet storage, explainable ML anomaly detection, and grounded RAG intelligence.*
 
 [Architecture](#-system-architecture) · [Highlights](#-engineering-highlights) · [AWS Mapping](#-aws-cloud-architecture-mapping) · [RBAC Matrix](#-api-security--rbac-matrix) · [Benchmarks](#-verified-performance--reliability) · [Quickstart](#-quickstart-windows-cmd) · [Tests](#-automated-test-suites)
 
